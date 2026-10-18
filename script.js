@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "556598091999";
+const WHATSAPP_NUMBER = "5565998091999";
 const MAX_PER_KEG = 20;
 const MIN_30L_FOR_CONSIGNADO = 2;
 
@@ -174,7 +174,7 @@ function describeItems(items) {
   return items
     .map(
       (item) =>
-        `${item.qty} × ${item.size} · ${item.short}`
+        `${item.qty} × ${item.size} · ${item.short} · Tipo: ${item.short === "Vinho" ? "vinho" : "cerveja"}`
     )
     .join("\n");
 }
@@ -235,11 +235,6 @@ function formatPhone(value) {
     .replace(/(\d{5})(\d)/, "$1-$2");
 }
 
-function isValidCpfOrCnpj(value) {
-  const length = onlyNumbers(value).length;
-  return length === 11 || length === 14;
-}
-
 function formatDateForMessage(value) {
   if (!value) return "";
 
@@ -249,10 +244,11 @@ function formatDateForMessage(value) {
 }
 
 function validateCustomerFields() {
+  const length = onlyNumbers(documentInput.value).length;
   documentInput.setCustomValidity(
-    isValidCpfOrCnpj(documentInput.value)
+    length === 0 || length === 11 || length === 14
       ? ""
-      : "Digite um CPF com 11 dígitos ou CNPJ com 14 dígitos."
+      : "Se preenchido, informe CPF com 11 dígitos ou CNPJ com 14 dígitos."
   );
 }
 
@@ -420,7 +416,7 @@ function buildWhatsAppMessage() {
 
   const itemLines = budget.items.map(
     (item) =>
-      `*${item.qty} unidades - ${item.size} ${item.short}*`
+      `*${item.qty} unidades - ${item.size} ${item.short} · Tipo: ${item.short === "Vinho" ? "vinho" : "cerveja"}*`
   );
 
   const cupsExtraLines =
@@ -452,7 +448,7 @@ function buildWhatsAppMessage() {
     data.get("payment") || "";
 
   return [
-    "Olá, Pantanal Chopp! Quero fazer um pedido",
+    "Olá, Barril Dourado! Quero fazer um pedido",
     "",
 
     " *Pedido*",
@@ -496,7 +492,7 @@ function buildWhatsAppMessage() {
     `*Nome:  ${data.get("name")}*`,
 
 
-    `*CPF/CNPJ:  ${data.get("document")}*`,
+    data.get("document") ? `*CPF/CNPJ:  ${data.get("document")}*` : null,
 
     `*WhatsApp:  ${data.get("phone")}*`,
 
@@ -794,8 +790,23 @@ function buildWhatsAppMessage() {
       } else {
         window.location.href = url;
       }
+
+      if (typeof gtag === "function") {
+        const budget = getBudget();
+        gtag("event", "orcamento_enviado", {
+          valor_total_estimado: budget.total,
+          quantidade_barris: budget.totalBarrels,
+        });
+      }
     }
   );
+
+  document.addEventListener("click", (event) => {
+    const whatsappLink = event.target.closest('a[href^="https://wa.me/"]');
+    if (whatsappLink && typeof gtag === "function") {
+      gtag("event", "whatsapp_click");
+    }
+  });
 
 
   /* =====================================================

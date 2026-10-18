@@ -129,6 +129,20 @@ textarea {
   background: var(--red-dark);
 }
 
+.header-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
+  font-size: .85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 .menu-toggle {
   display: grid;
   align-content: center;
@@ -598,6 +612,7 @@ textarea {
 
 .beer-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -608,6 +623,7 @@ textarea {
 
 .beer-head h3 {
   display: flex;
+  flex: 1 1 140px;
   align-items: center;
   gap: 8px;
   margin: 0;
@@ -635,6 +651,15 @@ textarea {
   font-size: 0.72rem;
   font-weight: 700;
 }
+
+.beer-type { flex-shrink: 0; color: var(--muted); font-size: .75rem; font-weight: 700; }
+.consign-highlight { margin: 10px 0 0; color: #ffd166; font-weight: 800; }
+.alcohol-notice { margin: 12px 0 0; color: #fff; font-weight: 700; }
+.section-heading .alcohol-notice { color: #8b111b; }
+.consent-option { display: flex !important; align-items: flex-start; gap: 9px !important; }
+.consent-option input { width: 20px; min-height: 20px; height: 20px; flex: 0 0 20px; accent-color: var(--red); }
+.customer-panel .consent-option input { padding: 0; border: 0; border-radius: 3px; }
+.consent-option a { color: var(--red); text-decoration: underline; }
 
 .keg-row {
   display: flex;
@@ -1336,6 +1361,21 @@ textarea {
 .site-footer a:not(.brand) {
   color: rgba(255, 255, 255, 0.92);
 }
+
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; grid-column: 1 / -1; }
+.faq-section, .legal-page, .local-page { width: min(1000px, 100%); margin: 0 auto; padding: 40px 20px; }
+.faq-section h2, .legal-page h1, .local-page h1 { font-family: var(--display); font-size: 2.4rem; line-height: 1.1; }
+.faq-section details { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.faq-section summary { cursor: pointer; font-weight: 800; }
+.faq-section details p { margin-bottom: 0; }
+.legal-page h2 { margin-top: 28px; font-size: 1.2rem; }
+.legal-page a, .local-page a:not(.hero-cta) { color: var(--red-dark); text-decoration: underline; }
+.local-page { max-width: 900px; }
+.local-page p { margin: 0 0 18px; line-height: 1.75; }
+.local-page .hero-cta { display: inline-flex; padding: 0 22px; }
+.page-header { height: auto; min-height: 64px; flex-wrap: wrap; padding-block: 10px; }
+.page-header .main-nav { position: static; display: flex; order: 3; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; width: 100%; border: 0; box-shadow: none; }
+.page-header .main-nav a, .page-header .main-nav a:first-child { padding: 4px 0; border: 0; font-size: .85rem; }
 
 /* ---------- Telas muito estreitas ---------- */
 
