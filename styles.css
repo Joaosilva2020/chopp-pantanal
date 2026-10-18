@@ -348,7 +348,7 @@ textarea {
 
 .hero h1 span {
   display: block;
-  color: var(--red);
+  color: #ffc400;
 }
 
 .hero p {
@@ -1759,4 +1759,110 @@ textarea {
 .payment-option:has(input:checked) {
   border-color: var(--red);
   background: #fff7f7;
+}
+
+
+
+.instagram-section {
+  padding: 20px clamp(16px, 3.2vw, 50px) 24px;
+  background: #fff;
+}
+
+.instagram-header {
+  max-width: 1400px;
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.instagram-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  color: #111;
+}
+
+.instagram-header h2 span { color: var(--red); }
+
+.instagram-heading { display: flex; align-items: center; gap: 16px; }
+
+.instagram-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border: 5px solid #d62976;
+  border-radius: 17px;
+  color: #d62976;
+  font-size: 43px;
+  line-height: 1;
+}
+
+.instagram-header p {
+  margin: 2px 0 0;
+  color: #5f636b;
+}
+
+.instagram-button,
+.instagram-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: 1px solid var(--red);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.instagram-button:hover,
+.instagram-link:hover {
+  background: #9f111c;
+}
+
+.instagram-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.instagram-gallery a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #222;
+}
+
+.instagram-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 250ms ease; }
+.instagram-gallery a:hover img { transform: scale(1.04); }
+.instagram-gallery a::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+.instagram-gallery a span { position: absolute; z-index: 1; left: 12px; bottom: 10px; color: white; font-size: .8rem; font-weight: 700; text-shadow: 0 1px 3px #000; }
+
+@media (min-width: 981px) {
+  .hero { min-height: 490px; }
+  .hero h1 { font-size: clamp(4rem, 5vw, 5rem); }
+  .hero-badges { gap: 14px; }
+  .hero-badges li { padding: 8px 10px; border: 0; background: transparent; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .instagram-header {
+    align-items: flex-start;
+  }
+
+  .instagram-button {
+    display: none;
+  }
+
+  .instagram-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .instagram-gallery a:nth-child(n+5) { display: none; }
 }
