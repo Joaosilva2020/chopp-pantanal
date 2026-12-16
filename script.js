@@ -1,6 +1,5 @@
 const WHATSAPP_NUMBER = "5565998091999";
 const MAX_PER_KEG = 20;
-const MIN_30L_FOR_CONSIGNADO = 2;
 
 const getLocationButton = document.querySelector("#getLocationButton");
 const locationStatus = document.querySelector("#locationStatus");
@@ -96,7 +95,6 @@ function getBudget() {
       .reduce((sum, item) => sum + item.qty, 0);
 
   const qty50 = sumQty(50);
-  const qty30 = sumQty(30);
 
   const totalBarrels = items.reduce(
     (sum, item) => sum + item.qty,
@@ -134,8 +132,7 @@ function getBudget() {
 
   const total =
     choppTotal + extraCupsTotal;
-  const consignEligible =
-    qty50 >= 1 || qty30 >= MIN_30L_FOR_CONSIGNADO;
+  const consignEligible = qty50 >= 1;
 
   const consignado =
     consignEligible && consignInput.checked;
@@ -146,7 +143,6 @@ function getBudget() {
   return {
     items,
     qty50,
-    qty30,
     totalBarrels,
     totalLiters,
     totalCups,
@@ -281,7 +277,7 @@ function updateConsign(budget) {
   consignHint.textContent =
     budget.consignEligible
       ? "Disponível para este pedido."
-      : "Disponível para barril de 50L ou a partir de 2 barris de 30L.";
+      : "Disponível para pedidos com barril de 50L.";
 }
 
 function updateSummary() {

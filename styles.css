@@ -1895,6 +1895,56 @@ textarea {
 }
 
 @media (max-width: 600px) {
+  .site-header {
+    min-height: 60px;
+    height: auto;
+    padding: 8px 10px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-call,
+  .header-whatsapp {
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 0.78rem;
+  }
+
+  .budget-section {
+    padding: 28px 12px 36px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.8rem, 8vw, 2.2rem);
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .beer-head {
+    justify-content: flex-start;
+    gap: 7px 10px;
+    padding: 12px;
+  }
+
+  .beer-head h3 {
+    flex-basis: 100%;
+    font-size: 1rem;
+  }
+
+  .keg-row {
+    gap: 8px;
+    padding: 12px 10px 12px 12px;
+  }
+
+  .keg-qty {
+    width: 132px;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+  }
+
   .instagram-header {
     align-items: flex-start;
   }
